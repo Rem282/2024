@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"><title>分类管理</title>
+    <style>
+        body { font-family: "Microsoft YaHei", sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+        h3 { color: #333; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        th { background: #1a73e8; color: white; padding: 12px; text-align: left; font-size: 14px; }
+        td { padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 13px; }
+        tr:hover td { background: #f8f9fa; }
+        .btn { padding: 5px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; text-decoration: none; display: inline-block; }
+        .btn-add { background: #4caf50; color: white; margin-bottom: 12px; }
+        .btn-edit { background: #ff9800; color: white; }
+        .btn-del { background: #f44336; color: white; }
+        .empty { text-align: center; padding: 40px; color: #999; }
+    </style>
+</head>
+<body>
+<h3>分类管理</h3>
+<a class="btn btn-add" href="/category/add">+ 添加分类</a>
+
+<table th:if="${categories != null && categories.size() > 0}">
+    <thead>
+        <tr><th>ID</th><th>名称</th><th>描述</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+        <tr th:each="c : ${categories}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.descp}"></td>
+            <td>
+                <a class="btn btn-edit" th:href="@{/category/edit/{id}(id=${c.id})}">编辑</a>
+                <a class="btn btn-del" th:href="@{/category/delete/{id}(id=${c.id})}"
+                   onclick="return confirm('确认删除该分类？')">删除</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div class="empty" th:if="${categories == null || categories.size() == 0}">暂无分类数据</div>
+</body>
+</html>
